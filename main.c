@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 #include <windows.h>
 #include "load\\load.h"
 
@@ -32,6 +34,7 @@ int main(){
         }
         else {
             printf("잘못된 입력입니다.\n");
+            //문자 입력시 터짐
         }
 
         
