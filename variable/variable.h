@@ -18,3 +18,4 @@ extern message* m;
 //총 글자수
 //한 txt마다 새로 계산? 구조체에 포함?
 extern int total_m;
+extern int total_member;

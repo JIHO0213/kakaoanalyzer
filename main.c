@@ -1,8 +1,9 @@
 #include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
 #include <windows.h>
+#include "variable.h"
 #include "load\\load.h"
+#include "error\\error.h"
+#include "pr_info\\pr_info.h"
 
 /* 실행
 .\kakaoanalyzer.exe
@@ -23,13 +24,14 @@ int main(){
         printf("선택 > ");
         scanf("%d", &select);
         if (select == 1){
-            load("testdata\\week1_data.txt");
+            message *m = load("testdata\\week1_data.txt");
         }
         else if (select == 2){
 
         }
         else if (select == 0){
             printf("카카오 분석기를 종료합니다.\n");
+            freeall(m);
             return 0;
         }
         else {
