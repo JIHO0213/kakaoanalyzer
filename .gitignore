@@ -4,3 +4,6 @@
 .vscode/
 *.ilk
 *.pdb
+
+# 대화 데이터 (개인정보라서 올리지 않기)
+testdata/
