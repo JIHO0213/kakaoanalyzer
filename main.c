@@ -21,7 +21,10 @@ int main(){
 2. 기본 정보 (총 메시지 수, 참여자 수)\n\
 0. 종료\n");
         printf("선택 > ");
-        scanf("%d", &select);
+        if (scanf("%d", &select) != 1) select = -1; // 숫자가 아니면 잘못된 입력으로 처리
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF); // 입력 버퍼에 남은 글자 버리기
+        if (ch == EOF) select = 0; // 입력이 끝나면 종료
         if (select == 1){ //불러오기
             m = load("testdata\\week1_data.txt");
         }
@@ -35,7 +38,6 @@ int main(){
         }
         else {
             printf("잘못된 입력입니다.\n");
-            while (getchar() != '\n');
         }
 
         
