@@ -62,8 +62,12 @@ message *load(char *path){
             //time
             m[total_m].time = ymd;
             tmp_tok = strtok(NULL, "]") + 2; // " [오후 2:42" -> "오후 2:42" p+2
-            m[total_m].time += atoll(tmp_tok+7)*100 + atoll(tmp_tok+10);
-            if (strncmp(tmp_tok, "오후", 7)) m[total_m].time += 1200;
+            char ampm[10];
+            int hour, minute;
+            sscanf(tmp_tok, "%9s %d:%d", ampm, &hour, &minute); // "오후 2:42" -> "오후", 2, 42
+            if (strcmp(ampm, "오후") == 0 && hour != 12) hour += 12; // 오후 2시 -> 14시, 오후 12시는 그대로
+            if (strcmp(ampm, "오전") == 0 && hour == 12) hour = 0;   // 오전 12시 -> 0시
+            m[total_m].time += hour*100 + minute;
 
             //data
             tmp_tok = strtok(NULL, "") + 1; // " 근데 첫눈 왔어\n" -> "근데 첫눈 왔어\n" p+1
